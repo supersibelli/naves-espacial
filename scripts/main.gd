@@ -1,13 +1,13 @@
 extends Node2D
 
 # Escena del asteroide para instanciar
-@export var escena_asteroide: PackedScene
+var escena_asteroide: PackedScene
 
 # Tiempo entre asteroides (segundos)
 @export var tiempo_entre_asteroides: float = 2.0
 
 # Referencia a la nave
-@onready var nave: Node2D = $Nave
+@onready var nave: CharacterBody2D = $Nave
 
 # Tiempo restante para el próximo asteroide
 var tiempo_restante: float = 0.0
@@ -16,22 +16,29 @@ var tiempo_restante: float = 0.0
 var puntuacion: int = 0
 
 func _ready():
-	# Cargar la escena del asteroide si no está asignada
-	if escena_asteroide == null:
-		escena_asteroide = load("res://scenes/asteroide.tscn")
+	# Cargar escenas dinámicamente
+	var escena_nave = load("res://scenes/nave.tscn")
+	var escena_cabina = load("res://scenes/cabina.tscn")
+	var escena_espacio = load("res://scenes/espacio.tscn")
+	escena_asteroide = load("res://scenes/asteroide.tscn")
 	
-	# Conectar la señal de game over
-	if nave.has_node("Nave"):
-		var nave_body = nave.get_node("Nave")
-		if nave_body:
-			nave_body.connect("game_over", _on_game_over)
+	# Instanciar escenas
+	if escena_espacio:
+		var espacio_instancia = escena_espacio.instantiate()
+		$Espacio.add_child(espacio_instancia)
+		_crear_fondo_espacio(espacio_instancia)
+	
+	if escena_nave:
+		var nave_instancia = escena_nave.instantiate()
+		$Nave.add_child(nave_instancia)
+		nave = nave_instancia
+		nave.connect("game_over", _on_game_over)
+	
+	if escena_cabina:
+		var cabina_instancia = escena_cabina.instantiate()
+		$Cabina.add_child(cabina_instancia)
 	
 	tiempo_restante = tiempo_entre_asteroides
-	
-	# Iniciar el fondo de espacio
-	var espacio = $Espacio
-	if espacio:
-		_crear_fondo_espacio(espacio)
 
 func _crear_fondo_espacio(espacio: Node2D):
 	# Crear estrellas lejanas (puntos blancos)
@@ -107,7 +114,7 @@ func _on_game_over():
 	var mensaje = Label.new()
 	mensaje.text = "GAME OVER\nPuntuación: %d" % puntuacion
 	mensaje.position = Vector2(400, 300)
-	mensaje.horizontal_alignment = Label.HORIZONTAL_ALIGNMENT_CENTER
+	mensaje.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(mensaje)
 	
 	# Pausar el juego

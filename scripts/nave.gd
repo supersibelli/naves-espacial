@@ -5,10 +5,10 @@ extends CharacterBody2D
 @export var rotacion_velocidad: float = 2.0
 
 # Referencias a los instrumentos de la cabina
-@onready var velocimetro: ProgressBar = get_node("/root/Main/Cabina/PanelInstruments/Velocimetro")
-@onready var label_velocidad: Label = get_node("/root/Main/Cabina/PanelInstruments/LabelVelocidad")
-@onready var aguja_brujula: Sprite2D = get_node("/root/Main/Cabina/PanelInstruments/Brújula/Aguja")
-@onready var radar_punto: Sprite2D = get_node("/root/Main/Cabina/PanelInstruments/Radar/PuntoRadar")
+@onready var velocimetro: ProgressBar = get_node("/root/Main/Cabina/Cabina/PanelInstruments/Velocimetro")
+@onready var label_velocidad: Label = get_node("/root/Main/Cabina/Cabina/PanelInstruments/LabelVelocidad")
+@onready var aguja_brujula: Sprite2D = get_node("/root/Main/Cabina/Cabina/PanelInstruments/Brújula/Aguja")
+@onready var radar_punto: Sprite2D = get_node("/root/Main/Cabina/Cabina/PanelInstruments/Radar/PuntoRadar")
 
 # Señal para game over
 signal game_over
@@ -67,7 +67,7 @@ func _physics_process(delta):
 	
 	move_and_slide()
 
-# Conectar la señal body_entered del nodo raíz (CharacterBody2D)
+# Detección de colisiones
 func _on_body_entered(body):
 	if body.is_in_group("asteroide"):
 		emit_signal("game_over")

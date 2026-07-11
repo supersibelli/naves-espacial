@@ -7,6 +7,3 @@ motion_scale = Vector2(0.1, 0.1)
 
 [node name="EstrellasCercanas" type="ParallaxLayer" parent="."]
 motion_scale = Vector2(0.3, 0.3)
-
-[node name="Nebulosas" type="ParallaxLayer" parent="."]
-motion_scale = Vector2(0.5, 0.5)

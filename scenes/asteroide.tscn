@@ -14,7 +14,6 @@ shape = SubResource("resource_type":"CircleShape2D","resource_name":"","radius":
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 10.0
-timeout = false
 one_shot = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

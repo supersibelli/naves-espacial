@@ -1,7 +1,5 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://scripts/cabina.gd" id="1"]
-
 [node name="Cabina" type="CanvasLayer"]
 
 [node name="PanelFondo" type="ColorRect" parent="."]
@@ -34,7 +32,6 @@ position = Vector2(300, 50)
 
 [node name="Aguja" type="Sprite2D" parent="./PanelInstruments/Brújula"]
 position = Vector2(0, 0)
-texture = null
 scale = Vector2(0.5, 1.5)
 
 [node name="Radar" type="TextureRect" parent="./PanelInstruments"]
@@ -44,7 +41,6 @@ color = Color(0.1, 0.3, 0.1, 0.5)
 
 [node name="PuntoRadar" type="Sprite2D" parent="./PanelInstruments/Radar"]
 position = Vector2(100, 100)
-texture = null
 scale = Vector2(0.1, 0.1)
 
 [node name="Combustible" type="ProgressBar" parent="./PanelInstruments"]
@@ -57,5 +53,3 @@ value = 100
 [node name="LabelCombustible" type="Label" parent="./PanelInstruments/Combustible"]
 position = Vector2(0, -25)
 text = "COMBUSTIBLE: 100%"
-
-[connection signal="ready" from="" to="" method="_ready"]

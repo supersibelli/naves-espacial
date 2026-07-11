@@ -1,22 +1,15 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/nave.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/cabina.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/espacio.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/asteroide.tscn" id="4"]
-[ext_resource type="Script" path="res://scripts/main.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
 
 [node name="Main" type="Node2D"]
 
 [node name="Espacio" type="Node2D" parent="."]
-instance = ExtResource("3")
 
 [node name="Nave" type="Node2D" parent="."]
-instance = ExtResource("1")
 position = Vector2(400, 300)
 
 [node name="Cabina" type="Node2D" parent="."]
-instance = ExtResource("2")
 
 [node name="GeneradorAsteroides" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("1")
