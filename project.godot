@@ -1,6 +1,5 @@
-; Engine configuration file.
-; It's best edited using the editor UI and not directly,
-; but this is a basic version to get you started.
+; Engine configuration file for low-end hardware (Intel HD Graphics)
+; Optimized for Godot 4.7 with ANGLE (OpenGL ES 3.0)
 
 [application]
 
@@ -12,20 +11,47 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]
 
-window/size/viewport_width=1024
-window/size/viewport_height=768
+window/size/viewport_width=800
+window/size/viewport_height=600
 window/stretch/mode="canvas_items"
+window/vsync=false
 
 [rendering]
 
 renderer/rendering_method="forward_plus"
 renderer/rendering_device="opengl3"
+renderer/thread_model=0
+renderer/max_threads=1
+
+; Desactivar efectos pesados
+rendering/2d/rendering_method="forward_plus"
+rendering/2d/use_pixel_snap=true
+rendering/2d/use_batch_rendering=false
+
+; Desactivar sombras y efectos 3D (aunque el juego es 2D)
+rendering/shadows/enabled=false
+rendering/reflections/enabled=false
+rendering/volumetric_fog/enabled=false
+rendering/ssao/enabled=false
+rendering/bloom/enabled=false
+rendering/tonemap/enabled=false
+
+; Reducir calidad de texturas
+rendering/textures/default_filter_mode="nearest"
+rendering/textures/default_mipmap_mode="none"
+
+[physics]
+
+; Reducir precisión de física para ahorrar CPU
+physics/2d/engine="box2d"
+physics/2d/iterations=8
+physics/2d/solver_iterations=4
 
 [input]
 
 ui_up={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":0,"key_label":0,"unicode":0,"echo":false,"script":null)]
+"events": []
 }
 ui_down={
 "deadzone": 0.5,

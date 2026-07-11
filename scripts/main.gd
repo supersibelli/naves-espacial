@@ -1,7 +1,7 @@
 extends Node2D
 
 # Tiempo entre asteroides (segundos)
-@export var tiempo_entre_asteroides: float = 2.0
+@export var tiempo_entre_asteroides: float = 3.0
 
 # Referencias
 var nave: CharacterBody2D
@@ -9,17 +9,22 @@ var tiempo_restante: float = 0.0
 var puntuacion: int = 0
 
 func _ready():
-	# Cargar escenas dinámicamente (sin preload)
+	# Cargar escenas dinámicamente
 	var escena_espacio = load("res://scenes/espacio.tscn")
 	var escena_nave = load("res://scenes/nave.tscn")
 	var escena_cabina = load("res://scenes/cabina.tscn")
-	var escena_asteroide = load("res://scenes/asteroide.tscn")
 	
-	# Instanciar espacio
+	# Instanciar espacio (fondo estático)
 	if escena_espacio:
 		var espacio = escena_espacio.instantiate()
 		$Espacio.add_child(espacio)
-		_crear_fondo_espacio(espacio)
+		
+		# Crear textura de estrellas estática
+		var estrellas_texture = _crear_textura_estrellas()
+		var estrellas_sprite = espacio.get_node("Estrellas")
+		if estrellas_sprite:
+			estrellas_sprite.texture = estrellas_texture
+			estrellas_sprite.scale = Vector2(2, 2)
 	
 	# Instanciar nave
 	if escena_nave:
@@ -35,32 +40,16 @@ func _ready():
 	
 	tiempo_restante = tiempo_entre_asteroides
 
-func _crear_fondo_espacio(espacio: Node2D):
-	var estrellas_lejanas = espacio.get_node("EstrellasLejanas")
-	if estrellas_lejanas:
-		for i in range(50):
-			var estrella = Sprite2D.new()
-			estrella.texture = _crear_textura_estrella()
-			estrella.position = Vector2(randf_range(0, 1024), randf_range(0, 768))
-			estrella.scale = Vector2(randf_range(0.1, 0.3), randf_range(0.1, 0.3))
-			estrellas_lejanas.add_child(estrella)
+func _crear_textura_estrellas():
+	var image = Image.create(400, 300, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0.05, 0.05, 0.1, 1))
 	
-	var estrellas_cercanas = espacio.get_node("EstrellasCercanas")
-	if estrellas_cercanas:
-		for i in range(30):
-			var estrella = Sprite2D.new()
-			estrella.texture = _crear_textura_estrella()
-			estrella.position = Vector2(randf_range(0, 1024), randf_range(0, 768))
-			estrella.scale = Vector2(randf_range(0.3, 0.6), randf_range(0.3, 0.6))
-			estrellas_cercanas.add_child(estrella)
-
-func _crear_textura_estrella():
-	var image = Image.create(4, 4, false, Image.FORMAT_RGBA8)
-	image.fill(Color(0, 0, 0, 0))
-	image.set_pixel(1, 1, Color.WHITE)
-	image.set_pixel(2, 1, Color.WHITE)
-	image.set_pixel(1, 2, Color.WHITE)
-	image.set_pixel(2, 2, Color.WHITE)
+	# Dibujar estrellas estáticas (puntos blancos)
+	for i in range(100):
+		var x = randi_range(0, 399)
+		var y = randi_range(0, 299)
+		image.set_pixel(x, y, Color.WHITE)
+	
 	return ImageTexture.create_from_image(image)
 
 func _process(delta):
@@ -75,22 +64,24 @@ func _crear_asteroide():
 		return
 	
 	var asteroide = escena_asteroide.instantiate()
+	
+	# Posición aleatoria en los bordes de la pantalla
 	var viewport_size = get_viewport_rect().size
 	var lado = randi_range(0, 3)
 	
 	match lado:
 		0:
 			asteroide.position = Vector2(randf_range(0, viewport_size.x), 0)
-			asteroide.linear_velocity = Vector2(randf_range(-50, 50), randf_range(50, 150))
+			asteroide.linear_velocity = Vector2(randf_range(-30, 30), randf_range(30, 80))
 		1:
 			asteroide.position = Vector2(viewport_size.x, randf_range(0, viewport_size.y))
-			asteroide.linear_velocity = Vector2(randf_range(-150, -50), randf_range(-50, 50))
+			asteroide.linear_velocity = Vector2(randf_range(-80, -30), randf_range(-30, 30))
 		2:
 			asteroide.position = Vector2(randf_range(0, viewport_size.x), viewport_size.y)
-			asteroide.linear_velocity = Vector2(randf_range(-50, 50), randf_range(-150, -50))
+			asteroide.linear_velocity = Vector2(randf_range(-30, 30), randf_range(-80, -30))
 		3:
 			asteroide.position = Vector2(0, randf_range(0, viewport_size.y))
-			asteroide.linear_velocity = Vector2(randf_range(50, 150), randf_range(-50, 50))
+			asteroide.linear_velocity = Vector2(randf_range(30, 80), randf_range(-30, 30))
 	
 	add_child(asteroide)
 

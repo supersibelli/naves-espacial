@@ -3,53 +3,17 @@
 [node name="Cabina" type="CanvasLayer"]
 
 [node name="PanelFondo" type="ColorRect" parent="."]
-color = Color(0.1, 0.1, 0.15, 1)
+color = Color(0.1, 0.1, 0.15, 0.8)
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="PanelInstruments" type="TextureRect" parent="."]
-anchor_right = 1.0
-anchor_bottom = 1.0
-margin_left = 50.0
-margin_top = 50.0
-margin_right = -50.0
-margin_bottom = -50.0
-color = Color(0.2, 0.2, 0.25, 1)
-
-[node name="Velocimetro" type="ProgressBar" parent="./PanelInstruments"]
+[node name="Velocimetro" type="ProgressBar" parent="."]
 position = Vector2(50, 50)
 size = Vector2(200, 30)
 min_value = 0
 max_value = 100
 value = 0
 
-[node name="LabelVelocidad" type="Label" parent="./PanelInstruments/Velocimetro"]
+[node name="LabelVelocidad" type="Label" parent="./Velocimetro"]
 position = Vector2(0, -25)
 text = "VELOCIDAD: 0%"
-
-[node name="Brújula" type="Node2D" parent="./PanelInstruments"]
-position = Vector2(300, 50)
-
-[node name="Aguja" type="Sprite2D" parent="./PanelInstruments/Brújula"]
-position = Vector2(0, 0)
-scale = Vector2(0.5, 1.5)
-
-[node name="Radar" type="TextureRect" parent="./PanelInstruments"]
-position = Vector2(500, 50)
-size = Vector2(200, 200)
-color = Color(0.1, 0.3, 0.1, 0.5)
-
-[node name="PuntoRadar" type="Sprite2D" parent="./PanelInstruments/Radar"]
-position = Vector2(100, 100)
-scale = Vector2(0.1, 0.1)
-
-[node name="Combustible" type="ProgressBar" parent="./PanelInstruments"]
-position = Vector2(50, 100)
-size = Vector2(200, 30)
-min_value = 0
-max_value = 100
-value = 100
-
-[node name="LabelCombustible" type="Label" parent="./PanelInstruments/Combustible"]
-position = Vector2(0, -25)
-text = "COMBUSTIBLE: 100%"

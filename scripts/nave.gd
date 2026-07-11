@@ -31,6 +31,16 @@ func _physics_process(delta):
 	else:
 		velocity = Vector2.ZERO
 	
+	# Actualizar velocímetro (busca el nodo en el árbol)
+	var velocimetro = get_node("/root/Main/Cabina/Cabina/Velocimetro")
+	var label_velocidad = get_node("/root/Main/Cabina/Cabina/LabelVelocidad")
+	
+	if velocimetro:
+		var velocidad_actual = velocity.length() / velocidad_max * 100
+		velocimetro.value = velocidad_actual
+		if label_velocidad:
+			label_velocidad.text = "VELOCIDAD: %d%%" % int(velocidad_actual)
+	
 	move_and_slide()
 
 func _on_body_entered(body):
