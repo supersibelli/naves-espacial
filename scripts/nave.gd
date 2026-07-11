@@ -14,9 +14,6 @@ extends CharacterBody2D
 signal game_over
 
 func _ready():
-	# Conectar la señal de colisión
-	$CollisionShape2D.body_entered.connect(_on_body_entered)
-	
 	# Si no hay textura, crear un placeholder (triángulo blanco)
 	if $Sprite2D.texture == null:
 		var texture = ImageTexture.create_from_image(_crear_textura_nave())
@@ -70,6 +67,7 @@ func _physics_process(delta):
 	
 	move_and_slide()
 
+# Conectar la señal body_entered del nodo raíz (CharacterBody2D)
 func _on_body_entered(body):
 	if body.is_in_group("asteroide"):
 		emit_signal("game_over")
