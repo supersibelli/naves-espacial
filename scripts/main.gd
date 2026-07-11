@@ -1,7 +1,7 @@
 extends Node2D
 
 # Escena del asteroide para instanciar
-@export var escena_asteroide: PackedScene
+@export var escena_asteroide: PackedScene = preload("res://scenes/asteroide.tscn")
 
 # Tiempo entre asteroides (segundos)
 @export var tiempo_entre_asteroides: float = 2.0
@@ -18,10 +18,6 @@ var puntuacion: int = 0
 func _ready():
 	# Conectar la señal de game over
 	nave.connect("game_over", _on_game_over)
-	
-	# Cargar la escena del asteroide si no está asignada
-	if escena_asteroide == null:
-		escena_asteroide = preload("res://scenes/asteroide.tscn")
 	
 	tiempo_restante = tiempo_entre_asteroides
 	

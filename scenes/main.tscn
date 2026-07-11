@@ -9,7 +9,7 @@
 [node name="Main" type="Node2D"]
 
 [node name="Espacio" type="Node2D" parent="."]
-instance = ExtResource("4")
+instance = ExtResource("3")
 
 [node name="Nave" type="Node2D" parent="."]
 instance = ExtResource("1")
@@ -19,5 +19,6 @@ position = Vector2(400, 300)
 instance = ExtResource("2")
 
 [node name="GeneradorAsteroides" type="Node2D" parent="."]
+script = ExtResource("5")
 
-[connection signal="ready" from="" to="GeneradorAsteroides" method="_ready"]
+[connection signal="ready" from="GeneradorAsteroides" to="GeneradorAsteroides" method="_ready"]
