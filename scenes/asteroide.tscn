@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[node name="Asteroide" type="RigidBody2D"]
+gravity_scale = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = null
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("resource_type":"CircleShape2D","resource_name":"","radius":15)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0
+timeout = false
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="" method="_on_timer_timeout"]
