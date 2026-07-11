@@ -32,3 +32,7 @@ func _crear_textura_asteroide() -> Image:
 
 func _on_timer_timeout():
 	queue_free()  # Auto-destruir después de 10 segundos
+
+func _on_body_entered(body):
+	if body.name == "Nave":
+		queue_free()

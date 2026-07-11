@@ -1,13 +1,13 @@
 extends Node2D
 
 # Escena del asteroide para instanciar
-@export var escena_asteroide: PackedScene = preload("res://scenes/asteroide.tscn")
+@export var escena_asteroide: PackedScene
 
 # Tiempo entre asteroides (segundos)
 @export var tiempo_entre_asteroides: float = 2.0
 
 # Referencia a la nave
-@onready var nave: CharacterBody2D = $Nave
+@onready var nave: Node2D = $Nave
 
 # Tiempo restante para el próximo asteroide
 var tiempo_restante: float = 0.0
@@ -16,8 +16,15 @@ var tiempo_restante: float = 0.0
 var puntuacion: int = 0
 
 func _ready():
+	# Cargar la escena del asteroide si no está asignada
+	if escena_asteroide == null:
+		escena_asteroide = load("res://scenes/asteroide.tscn")
+	
 	# Conectar la señal de game over
-	nave.connect("game_over", _on_game_over)
+	if nave.has_node("Nave"):
+		var nave_body = nave.get_node("Nave")
+		if nave_body:
+			nave_body.connect("game_over", _on_game_over)
 	
 	tiempo_restante = tiempo_entre_asteroides
 	
@@ -29,27 +36,29 @@ func _ready():
 func _crear_fondo_espacio(espacio: Node2D):
 	# Crear estrellas lejanas (puntos blancos)
 	var estrellas_lejanas = espacio.get_node("EstrellasLejanas")
-	for i in range(50):
-		var estrella = Sprite2D.new()
-		estrella.texture = _crear_textura_estrella()
-		estrella.position = Vector2(
-			randf_range(0, 1024),
-			randf_range(0, 768)
-		)
-		estrella.scale = Vector2(randf_range(0.1, 0.3), randf_range(0.1, 0.3))
-		estrellas_lejanas.add_child(estrella)
+	if estrellas_lejanas:
+		for i in range(50):
+			var estrella = Sprite2D.new()
+			estrella.texture = _crear_textura_estrella()
+			estrella.position = Vector2(
+				randf_range(0, 1024),
+				randf_range(0, 768)
+			)
+			estrella.scale = Vector2(randf_range(0.1, 0.3), randf_range(0.1, 0.3))
+			estrellas_lejanas.add_child(estrella)
 	
 	# Crear estrellas cercanas (más grandes)
 	var estrellas_cercanas = espacio.get_node("EstrellasCercanas")
-	for i in range(30):
-		var estrella = Sprite2D.new()
-		estrella.texture = _crear_textura_estrella()
-		estrella.position = Vector2(
-			randf_range(0, 1024),
-			randf_range(0, 768)
-		)
-		estrella.scale = Vector2(randf_range(0.3, 0.6), randf_range(0.3, 0.6))
-		estrellas_cercanas.add_child(estrella)
+	if estrellas_cercanas:
+		for i in range(30):
+			var estrella = Sprite2D.new()
+			estrella.texture = _crear_textura_estrella()
+			estrella.position = Vector2(
+				randf_range(0, 1024),
+				randf_range(0, 768)
+			)
+			estrella.scale = Vector2(randf_range(0.3, 0.6), randf_range(0.3, 0.6))
+			estrellas_cercanas.add_child(estrella)
 
 func _crear_textura_estrella() -> Texture2D:
 	var image = Image.create(4, 4, false, Image.FORMAT_RGBA8)
@@ -63,11 +72,14 @@ func _crear_textura_estrella() -> Texture2D:
 func _process(delta):
 	# Generar asteroides periódicamente
 	tiempo_restante -= delta
-	if tiempo_restante <= 0:
+	if tiempo_restante <= 0 and escena_asteroide:
 		_crear_asteroide()
 		tiempo_restante = tiempo_entre_asteroides
 
 func _crear_asteroide():
+	if escena_asteroide == null:
+		return
+	
 	var asteroide = escena_asteroide.instantiate()
 	
 	# Posición aleatoria en los bordes de la pantalla
@@ -95,7 +107,7 @@ func _on_game_over():
 	var mensaje = Label.new()
 	mensaje.text = "GAME OVER\nPuntuación: %d" % puntuacion
 	mensaje.position = Vector2(400, 300)
-	mensaje.align = Label.ALIGN_CENTER
+	mensaje.horizontal_alignment = Label.HORIZONTAL_ALIGNMENT_CENTER
 	add_child(mensaje)
 	
 	# Pausar el juego

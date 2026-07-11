@@ -20,5 +20,3 @@ instance = ExtResource("2")
 
 [node name="GeneradorAsteroides" type="Node2D" parent="."]
 script = ExtResource("5")
-
-[connection signal="ready" from="GeneradorAsteroides" to="GeneradorAsteroides" method="_ready"]
